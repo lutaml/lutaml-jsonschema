@@ -3,6 +3,16 @@
 require "spec_helper"
 
 RSpec.describe Lutaml::Jsonschema do
+  it "allows the lutaml 0.12 release required by Standoc" do
+    gemspec = Gem::Specification.load(
+      File.expand_path("../../lutaml-jsonschema.gemspec", __dir__),
+    )
+    dependency = gemspec.runtime_dependencies.find { |dep| dep.name == "lutaml" }
+
+    expect(dependency.requirement.satisfied_by?(Gem::Version.new("0.12.0")))
+      .to be true
+  end
+
   it "has a version number" do
     expect(Lutaml::Jsonschema::VERSION).not_to be nil
   end
