@@ -22,7 +22,7 @@ RSpec.describe Lutaml::Jsonschema::Exports::Xsd do
     scope.xpath(expression, "xs" => described_class::XS_NS).first
   end
 
-  def attr(element, name)
+  def xml_attr(element, name)
     element.attribute(name)&.value
   end
 
@@ -31,7 +31,7 @@ RSpec.describe Lutaml::Jsonschema::Exports::Xsd do
     root = doc.root
 
     expect(root.name).to eq("schema")
-    expect(attr(root, "targetNamespace")).to eq("urn:lutaml:jsonschema")
+    expect(xml_attr(root, "targetNamespace")).to eq("urn:lutaml:jsonschema")
     expect(root.namespace_prefix).to eq("xs")
     expect(root.namespace_uri).to eq("http://www.w3.org/2001/XMLSchema")
   end
@@ -50,9 +50,9 @@ RSpec.describe Lutaml::Jsonschema::Exports::Xsd do
     name = find_element(root, "//xs:element[@name='name']")
     age = find_element(root, "//xs:element[@name='age']")
 
-    expect(attr(name, "type")).to eq("xs:string")
-    expect(attr(name, "minOccurs")).to be_nil
-    expect(attr(age, "minOccurs")).to eq("0")
+    expect(xml_attr(name, "type")).to eq("xs:string")
+    expect(xml_attr(name, "minOccurs")).to be_nil
+    expect(xml_attr(age, "minOccurs")).to eq("0")
   end
 
   it "renders boolean items without supplying a bogus element type" do
@@ -63,9 +63,9 @@ RSpec.describe Lutaml::Jsonschema::Exports::Xsd do
                       },
                     ))
     element = doc.root.xpath("//xs:element", "xs" => described_class::XS_NS)
-                     .find { |e| attr(e, "name") == "tags" }
+      .find { |e| xml_attr(e, "name") == "tags" }
 
-    expect(attr(element, "type")).to be_nil
+    expect(xml_attr(element, "type")).to be_nil
   end
 
   it "leaves boolean property schemas untyped" do
@@ -74,9 +74,9 @@ RSpec.describe Lutaml::Jsonschema::Exports::Xsd do
                       "properties" => { "flag" => true },
                     ))
     element = doc.root.xpath("//xs:element", "xs" => described_class::XS_NS)
-                     .find { |e| attr(e, "name") == "flag" }
+      .find { |e| xml_attr(e, "name") == "flag" }
 
-    expect(attr(element, "type")).to be_nil
+    expect(xml_attr(element, "type")).to be_nil
   end
 
   it "renders arrays as unbounded repeated items" do
@@ -87,8 +87,8 @@ RSpec.describe Lutaml::Jsonschema::Exports::Xsd do
                     ))
 
     tags = find_element(doc.root, "//xs:element[@name='tags']")
-    expect(attr(tags, "maxOccurs")).to eq("unbounded")
-    expect(attr(tags, "type")).to eq("xs:string")
+    expect(xml_attr(tags, "maxOccurs")).to eq("unbounded")
+    expect(xml_attr(tags, "type")).to eq("xs:string")
   end
 
   it "renders definitions as named types and refs as tns references" do
@@ -105,7 +105,7 @@ RSpec.describe Lutaml::Jsonschema::Exports::Xsd do
     type = find_element(doc.root, "//xs:complexType[@name='address']")
     member = find_element(doc.root, "//xs:element[@name='address']")
     expect(type).not_to be_nil
-    expect(attr(member, "type")).to eq("tns:address")
+    expect(xml_attr(member, "type")).to eq("tns:address")
   end
 
   it "renders enums as simpleType restrictions" do
@@ -115,7 +115,7 @@ RSpec.describe Lutaml::Jsonschema::Exports::Xsd do
                     ))
 
     values = doc.root.xpath("//xs:enumeration", "xs" => described_class::XS_NS)
-                   .map { |node| attr(node, "value") }
+      .map { |node| xml_attr(node, "value") }
     expect(values).to contain_exactly("a", "b")
   end
 
