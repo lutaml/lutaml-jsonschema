@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.31] - 2026-12-10
+
+- Require lutaml `~> 0.12.0` so consumers can resolve lutaml 0.12 alongside
+  lutaml-openapi's `~> 0.1.30` requirement for lutaml-jsonschema.
+
 ## [0.1.27] - 2026-10-31
 
 - Add the BSD-2-Clause license (LICENSE.md + `spec.license`) and backfill
