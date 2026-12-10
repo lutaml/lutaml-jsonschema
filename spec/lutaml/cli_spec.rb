@@ -10,6 +10,15 @@ RSpec.describe Lutaml::Jsonschema::Cli do
   let(:post_schema) { File.join(fixtures_dir, "post.json") }
 
   describe "spa" do
+    let(:frontend_dist) do
+      Lutaml::Jsonschema::Spa::VueInlinedStrategy::FRONTEND_DIST
+    end
+
+    before do
+      skip "frontend/dist not built; run `rake frontend:build`" unless
+        File.exist?(File.join(frontend_dist, "app.iife.js"))
+    end
+
     it "generates SPA documentation" do
       Dir.mktmpdir do |dir|
         described_class.start(["spa", person_schema, "-o", dir])

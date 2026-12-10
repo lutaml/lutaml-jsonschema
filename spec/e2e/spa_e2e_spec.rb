@@ -13,6 +13,14 @@ require "fileutils"
 
 RSpec.describe "E2E: SPA generation", type: :e2e do
   let(:fixtures_dir) { File.expand_path("../fixtures", __dir__) }
+  let(:frontend_dist) do
+    Lutaml::Jsonschema::Spa::VueInlinedStrategy::FRONTEND_DIST
+  end
+
+  before do
+    skip "frontend/dist not built; run `rake frontend:build`" unless
+      File.exist?(File.join(frontend_dist, "app.iife.js"))
+  end
 
   def generate_spa(*schema_paths, config: nil, metadata: nil)
     dir = Dir.mktmpdir

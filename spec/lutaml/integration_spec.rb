@@ -388,6 +388,15 @@ RSpec.describe "Integration: Reference fixture schemas" do
   # --- SPA generation with real fixtures ---
 
   describe "SPA generation with interagent fixture" do
+    let(:frontend_dist) do
+      Lutaml::Jsonschema::Spa::VueInlinedStrategy::FRONTEND_DIST
+    end
+
+    before do
+      skip "frontend/dist not built; run `rake frontend:build`" unless
+        File.exist?(File.join(frontend_dist, "app.iife.js"))
+    end
+
     it "generates HTML with all entities" do
       Dir.mktmpdir do |dir|
         set = Lutaml::Jsonschema::SchemaSet.load_from_files(
