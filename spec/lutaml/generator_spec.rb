@@ -13,16 +13,7 @@ RSpec.describe Lutaml::Jsonschema::Spa::Generator do
   end
 
   describe "#generate" do
-    let(:frontend_dist) do
-      Lutaml::Jsonschema::Spa::VueInlinedStrategy::FRONTEND_DIST
-    end
-
-    before do
-      skip "frontend/dist not built; run `rake frontend:build`" unless
-        File.exist?(File.join(frontend_dist, "app.iife.js"))
-    end
-
-    it "generates HTML with inlined JS and CSS" do
+    it "generates HTML with inlined JS and CSS", :needs_frontend_dist do
       Dir.mktmpdir do |dir|
         metadata = Lutaml::Jsonschema::Spa::Metadata.new(title: "Test")
         described_class.new(schema_set, dir, metadata: metadata).generate
@@ -35,7 +26,8 @@ RSpec.describe Lutaml::Jsonschema::Spa::Generator do
       end
     end
 
-    it "includes resolved property data in SCHEMA_DATA" do
+    it "includes resolved property data in SCHEMA_DATA",
+       :needs_frontend_dist do
       Dir.mktmpdir do |dir|
         described_class.new(schema_set, dir).generate
 
