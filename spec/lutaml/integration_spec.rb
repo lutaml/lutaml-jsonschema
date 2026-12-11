@@ -388,7 +388,7 @@ RSpec.describe "Integration: Reference fixture schemas" do
   # --- SPA generation with real fixtures ---
 
   describe "SPA generation with interagent fixture" do
-    it "generates HTML with all entities" do
+    it "generates HTML with all entities", :needs_frontend_dist do
       Dir.mktmpdir do |dir|
         set = Lutaml::Jsonschema::SchemaSet.load_from_files(
           File.join(fixtures_dir, "interagent_simple.json"),

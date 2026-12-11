@@ -10,7 +10,7 @@ RSpec.describe Lutaml::Jsonschema::Cli do
   let(:post_schema) { File.join(fixtures_dir, "post.json") }
 
   describe "spa" do
-    it "generates SPA documentation" do
+    it "generates SPA documentation", :needs_frontend_dist do
       Dir.mktmpdir do |dir|
         described_class.start(["spa", person_schema, "-o", dir])
         output = File.join(dir, "index.html")
@@ -21,7 +21,7 @@ RSpec.describe Lutaml::Jsonschema::Cli do
       end
     end
 
-    it "generates with custom title" do
+    it "generates with custom title", :needs_frontend_dist do
       Dir.mktmpdir do |dir|
         described_class.start(["spa", person_schema, "-o", dir, "--title",
                                "My Docs"])
@@ -30,7 +30,7 @@ RSpec.describe Lutaml::Jsonschema::Cli do
       end
     end
 
-    it "generates from multiple schema files" do
+    it "generates from multiple schema files", :needs_frontend_dist do
       Dir.mktmpdir do |dir|
         described_class.start(["spa", person_schema, user_schema, post_schema,
                                "-o", dir])
@@ -41,7 +41,7 @@ RSpec.describe Lutaml::Jsonschema::Cli do
       end
     end
 
-    it "reports changes against a baseline schema" do
+    it "reports changes against a baseline schema", :needs_frontend_dist do
       Dir.mktmpdir do |dir|
         baseline_hash = Yeptris::JSON.load(File.read(person_schema))
         baseline_hash["properties"]["golden_removed"] = { "type" => "string" }

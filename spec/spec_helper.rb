@@ -10,6 +10,14 @@ RSpec.configure do |config|
   # Disable RSpec exposing methods globally on `Module` and `main`
   config.disable_monkey_patching!
 
+  # Examples that render the SPA read the gitignored frontend/dist bundle;
+  # tag only those with :needs_frontend_dist so the rest run without it.
+  config.before(:each, :needs_frontend_dist) do
+    dist = Lutaml::Jsonschema::Spa::VueInlinedStrategy::FRONTEND_DIST
+    skip "frontend/dist not built; run `rake frontend:build`" unless
+      File.exist?(File.join(dist, "app.iife.js"))
+  end
+
   config.expect_with :rspec do |c|
     c.syntax = :expect
   end
