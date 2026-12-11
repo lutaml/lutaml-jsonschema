@@ -36,7 +36,7 @@ Gem::Specification.new do |spec|
   # lutaml-lml needs lutaml >= 0.11.8, so any resolution slipping below
   # 0.11.8 cycles; 0.11.8 is clean but 0.11.9 is the line shipped against
   spec.add_dependency "lutaml", "~> 0.11.9"
-  spec.add_dependency "lutaml-model", "~> 0.8.185"
+  spec.add_dependency "lutaml", "~> 0.12.0"
   spec.add_dependency "lutaml-store", "~> 0.3"
   # the XSD export builds through moxml (the org XML abstraction;
   # prefers the leptris engine at runtime) — rexml is retired from the
