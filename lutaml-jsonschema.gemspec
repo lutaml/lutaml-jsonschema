@@ -32,12 +32,12 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "json"
   spec.add_dependency "json_schemer", "~> 2.5"
-  spec.add_dependency "lutaml", "~> 0.12.0"
-  spec.add_dependency "lutaml-store", "~> 0.3"
+  spec.add_dependency "lutaml", "~> 0.12.5"
+  spec.add_dependency "lutaml-store", "~> 0.3.15"
   # the XSD export builds through moxml (the org XML abstraction;
   # prefers the leptris engine at runtime) — rexml is retired from the
   # metanorma stack and this was its only in-stack dependent
-  spec.add_dependency "moxml", "~> 0.6.20"
+  spec.add_dependency "moxml", "~> 0.6.23"
   spec.add_dependency "thor", "~> 1.3"
   spec.add_dependency "yeptris", "~> 0.6.86"
 end
