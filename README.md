@@ -74,7 +74,8 @@ Lutaml::Jsonschema::Diff.between(old_schema, new_schema) # classified changes
 ```
 
 `SchemaStore` (a `SchemaSet` subclass) adds on-disk persistence through
-[lutaml-store](https://github.com/lutaml/lutaml-store).
+the built-in [`Lutaml::Store`](https://github.com/lutaml/lutaml) (part of
+`lutaml` since 0.12.23).
 
 ## JSON engine
 
