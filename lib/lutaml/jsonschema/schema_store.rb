@@ -2,7 +2,8 @@
 
 module Lutaml
   module Jsonschema
-    # SchemaStore extends SchemaSet with on-disk persistence via lutaml-store.
+    # SchemaStore extends SchemaSet with on-disk persistence via the
+    # built-in Lutaml::Store.
     #
     # Inherited from SchemaSet (zero duplication):
     #   resolve_ref, validate!, valid?, validation_errors,
