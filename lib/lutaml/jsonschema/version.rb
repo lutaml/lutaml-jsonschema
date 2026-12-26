@@ -2,6 +2,6 @@
 
 module Lutaml
   module Jsonschema
-    VERSION = "0.1.34"
+    VERSION = "0.1.35"
   end
 end
